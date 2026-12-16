@@ -1,11 +1,12 @@
 import os
-d=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output');f=os.listdir(d)[0]
-s=open(d+'/'+f).read().split();i=1;r=[]
-for _ in[0]*int(s[0]):
- R,C=map(int,s[i:i+2]);i+=2;w=C+1;g='#'*w+'#'.join(s[i:i+R])+'#'*w;i+=R
- q=[g.index('S')];v={q[0]:0}
- for x in q:
-  for y in x+1,x-1,x+w,x-w:
-   if g[y]!='#'and y not in v:v[y]=v[x]+1;q+=y,
- r+=str(v.get(g.index('E'),-1)),
-open(o+'/'+f[:-3]+'.out','w').write('\n'.join(r))
+g=os.getenv
+I,O=g('MAKEFUN_INPUT_DIR'),g('MAKEFUN_OUTPUT_DIR')
+for f in os.listdir(I):
+ N=iter(open(f'{I}/{f}').read().split()).__next__
+ o=open(f'{O}/{f[:-3]}.out','w')
+ for _ in[0]*int(N()):
+  r=int(N());w=int(N())+1;p='#'*w;G=p+'#'.join(N()for _ in[0]*r)+p;s=G.find('S');d={s:0};q=[s]
+  for p in q:
+   for n in p-1,p+1,p-w,p+w:
+    if G[n]>'#'and n not in d:d[n]=d[p]+1;q+=n,
+  print(d.get(G.find('E'),-1),file=o)
