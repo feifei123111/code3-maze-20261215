@@ -1,6 +1,7 @@
 import os
-for f in os.scandir('/input'):
- a=open(f);next(a);o=open('/output/'+f.name[:-2]+'out','w')
+I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+for f in os.scandir(I):
+ a=open(f);next(a);o=open(O+'/'+f.name[:-2]+'out','w')
  for l in a:
   r,w=map(int,l.split());w+=1;G=''.join(next(a)for _ in[0]*r)+"#"*w;s=G.find('S');d={s:0};q=[s]
   for p in q:
