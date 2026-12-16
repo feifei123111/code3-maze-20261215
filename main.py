@@ -1,5 +1,5 @@
 import os
-g=os.getenv
+g=os.getenv;
 I,O=g('MAKEFUN_INPUT_DIR'),g('MAKEFUN_OUTPUT_DIR')
 for f in os.listdir(I):
  N=iter(open(f'{I}/{f}').read().split()).__next__
