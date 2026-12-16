@@ -1,11 +1,8 @@
 import os
-g=os.getenv;
-I,O=g('MAKEFUN_INPUT_DIR'),g('MAKEFUN_OUTPUT_DIR')
-for f in os.listdir(I):
- N=iter(open(f'{I}/{f}').read().split()).__next__
- o=open(f'{O}/{f[:-3]}.out','w')
- for _ in[0]*int(N()):
-  r=int(N());w=int(N())+1;p='#'*w;G=p+'#'.join(N()for _ in[0]*r)+p;s=G.find('S');d={s:0};q=[s]
+for f in os.scandir('/input'):
+ a=open(f);next(a);o=open('/output/'+f.name[:-2]+'out','w')
+ for l in a:
+  r,w=map(int,l.split());w+=1;G=''.join(next(a)for _ in[0]*r)+"#"*w;s=G.find('S');d={s:0};q=[s]
   for p in q:
    for n in p-1,p+1,p-w,p+w:
     if G[n]>'#'and n not in d:d[n]=d[p]+1;q+=n,
